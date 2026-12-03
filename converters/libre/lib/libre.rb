@@ -25,7 +25,18 @@ class Libre < RedmineMorePreviews::Conversion
   # constants
   #---------------------------------------------------------------------------------
   LIBRE_OFFICE_BIN = 'soffice'.freeze
-  
+
+  # Written into the throwaway user profile of each conversion. Without it,
+  # LibreOffice loads the images a document links to (http:// or file:// URLs):
+  # an uploaded document could then make the server send requests to the
+  # internal network, or embed image files read from the server in the preview.
+  PROFILE_SETTINGS = <<~XML.freeze
+    <?xml version="1.0" encoding="UTF-8"?>
+    <oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <item oor:path="/org.openoffice.Office.Common/Security/Scripting"><prop oor:name="BlockUntrustedRefererLinks" oor:op="fuse"><value>true</value></prop></item>
+    </oor:items>
+  XML
+
   #---------------------------------------------------------------------------------
   # check: is LibreOffice available?
   #---------------------------------------------------------------------------------
@@ -38,11 +49,18 @@ class Libre < RedmineMorePreviews::Conversion
   
     Dir.mktmpdir do |tdir| 
     user_installation = File.join(tdir, "user_installation")
+    write_profile( user_installation )
     command(cd + join + soffice( source, user_installation ) + join + move(thisdir(outfile)) )
     end
     
   end #def
   
+  def write_profile( user_installation )
+    user_dir = File.join(user_installation, "user")
+    FileUtils.mkdir_p(user_dir)
+    File.write(File.join(user_dir, "registrymodifications.xcu"), PROFILE_SETTINGS)
+  end #def
+
   def soffice( src, user_installation )
     if Redmine::Platform.mswin?
     "#{LIBRE_OFFICE_BIN} --headless --convert-to #{preview_format} --outdir #{shell_quote tmpdir} #{shell_quote src}"
