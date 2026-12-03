@@ -15,12 +15,12 @@ The plugin was developed with thread safety in mind. With caching enabled, it sh
 
 | Plugin branch | Redmine Version | Test Status       |
 |---------------|-----------------|-------------------|
-| main          | 6.1.6           | [![6.1.6][2]][5]  |
-| main          | 7.0.3           | [![7.0.3][1]][5]  |
+| main          | 6.1.7           | [![6.1.7][2]][5]  |
+| main          | 7.0.4           | [![7.0.4][1]][5]  |
 | main          | master          | [![master][3]][5] |
 
-[1]: https://github.com/nanego/redmine_more_previews/actions/workflows/7_0_3.yml/badge.svg
-[2]: https://github.com/nanego/redmine_more_previews/actions/workflows/6_1_6.yml/badge.svg
+[1]: https://github.com/nanego/redmine_more_previews/actions/workflows/7_0_4.yml/badge.svg
+[2]: https://github.com/nanego/redmine_more_previews/actions/workflows/6_1_7.yml/badge.svg
 [3]: https://github.com/nanego/redmine_more_previews/actions/workflows/master.yml/badge.svg
 [5]: https://github.com/nanego/redmine_more_previews/actions
 
